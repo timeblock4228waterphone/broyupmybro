@@ -3,15 +3,31 @@
 this you put as the words
 
 
-b4 INPUT TIME
-c4 A (1-4)
-D4	B (1-6)	Block Hour (1–6)
-E4	C (1-2)	Half-Hour (1–2)
-F4	D (1-6)	5-Min Step (1–6)
-G4	SEED (A|B|C|D)	Combined A|B|C|D code
-H4	Hour Arrow	Hour direction (↖ ↑ ↗ ↙ ↓ ↘)
-I4	Min Arrow	Clock-face minute arrow (↑ → ↓ ←)
-J4	Block Value (or Min Arrow)	Continuous 6-hour offset (90–445)
+the explaiton
+
+
+b4= INPUT TIME
+c4 =A (1-4)
+D4=	B (1-6)	Block Hour (1–6)
+E4=	C (1-2)	Half-Hour (1–2)
+F4	=D (1-6)	5-Min Step (1–6)
+G4=	SEED (A|B|C|D)	Combined A|B|C|D code
+H4	=Hour Arrow	Hour direction (↖ ↑ ↗ ↙ ↓ ↘)
+I4=	Min Arrow	Clock-face minute arrow (↑ → ↓ ←)
+J4=	Block Value (or Min Arrow)	Continuous 6-hour offset (90–445)
+
+what you put underneath
+
+b4= INPUT TIME
+c4 =A (1-4)
+D4=	B (1-6)
+E4=	C (1-2)	
+F4	=D (1-6)	
+G4=	SEED (A|B|C|D)	
+H4	=Hour Arrow	Hour direction 
+I4=	Min Arrow	Clock-face minute arrow 
+J4=	Block Value (or Min Arrow)	
+
 
 c8=00
 
