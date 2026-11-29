@@ -1,3 +1,10 @@
+time a2
+
+
+b2
+
+=(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1)&"|"&(MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1)&"|"&(INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-1)/30)+1)&"|"&(INT(MOD(IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-1,30)/5)+1)
+
 
 
 this you put as the words
