@@ -1,20 +1,30 @@
 
 
 
+b4 INPUT TIME
+c4 A (1-4)
+D4	B (1-6)	Block Hour (1–6)
+E4	C (1-2)	Half-Hour (1–2)
+F4	D (1-6)	5-Min Step (1–6)
+G4	SEED (A|B|C|D)	Combined A|B|C|D code
+H4	Hour Arrow	Hour direction (↖ ↑ ↗ ↙ ↓ ↘)
+I4	Min Arrow	Clock-face minute arrow (↑ → ↓ ←)
+J4	Block Value (or Min Arrow)	Continuous 6-hour offset (90–445)
 
-b4|INPUT TIME
-c4|A (1-4)
-c4||B (1-6)	
-d4|C (1-2)	
-e4|D (1-6)	
-f4|SEED (A|B|C|D)
-g4|Hour Arrow	Min Arrow	Min Arrow
-j4|Min Arrow
+c8=00
+
+d9=15
+
+c10=30
+
+b9=45
+
+
 
 
 (b5-j5)
 
-c5 =NOW()
+b5 =NOW()
 
 **C5** | Quarter (`a`: 1–4) | =INT((IF(HOUR(B5)=0,24,HOUR(B5))-1)/6)+1` |
 | **D5** | Block Hour (`b`: 1–6) | `=MOD(IF(HOUR(B5)=0,24,HOUR(B5))-1,6)+1 |
@@ -61,8 +71,7 @@ H11	=IF(AND($J$5>=405,$J$5<=449),"X","")
 | **G14** | `=IF($C$5=3,$H$5,"")` |
 | **F15** | `=IF($C$5=2,$H$5,"")` |
 | **G15** | `=IF($C$5=4,$H$5,"")` |
-g14
-=IF($C$5=4,$H$5,"")
+
 
 f18-h19
 
