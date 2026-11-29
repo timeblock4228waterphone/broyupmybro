@@ -2,13 +2,15 @@
 
 
 
-INPUT TIME
-A (1-4)
-B (1-6)	
-C (1-2)	
-D (1-6)	
-SEED (A|B|C|D)
-Hour Arrow	Min Arrow	Min Arrow
+b4|INPUT TIME
+c4|A (1-4)
+c4||B (1-6)	
+d4|C (1-2)	
+e4|D (1-6)	
+f4|SEED (A|B|C|D)
+g4|Hour Arrow	Min Arrow	Min Arrow
+
+
 
 
 (c5-j5)
