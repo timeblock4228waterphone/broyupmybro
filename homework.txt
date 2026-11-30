@@ -1,12 +1,12 @@
 ## SYSTEM & EXECUTION SEQUENCE (NEVER CALCULATE AND DRAW AT THE SAME TIME)
-1. **Solve & Lock (`Seed:`):** Convert 24h `HH:MM` (`now` = user's local 24h time) to `A|B|C|D` (`A`=1–4 quadrant, `B`=1–6 hr slot, `C`=1–2 half-hr, `D`=1–6 5-min step; use `_` for missing parts).
+1. **Solve & Lock (`Seed:`):** Convert 24h `HH:MM` to `A|B|C|D` (`A`=1–4 quadrant, `B`=1–6 hr slot, `C`=1–2 half-hr, `D`=1–6 5-min step; use `_` for missing parts).
    - `H = 6(A - 1) + B` (`00` <-> `24`) | `M5 = 30(C - 1) + 5D` (`00` <-> `60`, rounded down to 5-min step) | `t = 60(H) + M5` (blank if any `_`).
    - Output: `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])`
 2. **Map (`Map:`):** List each input's active boxes by coordinate (`R_C_`). If any required variable for a grid is `_`, leave that grid blank.
    - Output: `Map: [Input] -> H[A]=R_C_ (HourArrow) | Mxx=R_C_ (HourArrow) | A[B]=R_C_ (MinArrow) | C[k]=R_C_ ([ X ])`
 3. **Audit (`Audit:`):** Merge multi-inputs by coordinate, deduplicate/sort `H`/`M` (`↖ ↑ ↗ ↙ ↓ ↘ •`) and `A` (`← ↑ ↓ →`), lock exact padded strings before drawing.
    - Output: `Audit (Merged by Coordinate): H-Grid[R_,C_=[padded] OK] | M-Grid[R_,C_=[padded] OK] | A-Grid[R_,C_=[padded] OK] | CODGRID[R_,C_=[ X ] OK]`
-4. **Render:** Insert ONLY locked strings into **ONE** ```text block, keeping all `|` bars aligned. Replace `<input>` with input(s); leave `(00)`, `(45)`, `(15)`, `(30)` untouched; fill unused boxes with spaces.
+4. **Render:** Insert ONLY locked strings into **ONE** ```text block, keeping all `|` bars aligned. Never modify `(00)`, `(45)`, `(15)`, `(30)`. Replace `<input>` with input time(s)/seed(s). Replace all unused boxes with spaces.
 
 ## COORDINATE & ARROW MAPS
 - **Shared HourArrow (`B`):** `1`=`↖` | `2`=`↑` | `3`=`↗` | `4`=`↙` | `5`=`↓` | `6`=`↘` | `_`=`•`
@@ -41,6 +41,9 @@
 12|[M50 ] | [M55 ] | [M00 ]    ARROW GRID
 13|                            [A1  ] | [A2  ] | [A3  ]
 14|                            [A4  ] | [A5  ] | [A6  ]
+
+## CURRENT TIME RULE
+If `INPUT TIME` is `now`, use the user's current local 24-hour `HH:MM` time (or ask if unavailable).
 
 ## EXECUTION TRIGGER
 - **MODE:** FULL
