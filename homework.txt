@@ -1,3 +1,6 @@
+Solve → Map → Audit → Render
+
+
 ## SYSTEM OVERVIEW
 - **Seed (`A|B|C|D`):** `A` (1–4, 6-hr quadrant), `B` (1–6, hour slot), `C` (1–2, half-hour), `D` (1–6, 5-min step). Use `_` for intentionally missing parts (leave any grid blank if its required input is `_`).
 
