@@ -1,0 +1,47 @@
+## SYSTEM & EXECUTION SEQUENCE (NEVER CALCULATE AND DRAW AT THE SAME TIME)
+1. **Solve & Lock (`Seed:`):** Convert 24h `HH:MM` (`now` = user's local 24h time) to `A|B|C|D` (`A`=1–4 quadrant, `B`=1–6 hr slot, `C`=1–2 half-hr, `D`=1–6 5-min step; use `_` for missing parts).
+   - `H = 6(A - 1) + B` (`00` <-> `24`) | `M5 = 30(C - 1) + 5D` (`00` <-> `60`, rounded down to 5-min step) | `t = 60(H) + M5` (blank if any `_`).
+   - Output: `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])`
+2. **Map (`Map:`):** List each input's active boxes by coordinate (`R_C_`). If any required variable for a grid is `_`, leave that grid blank.
+   - Output: `Map: [Input] -> H[A]=R_C_ (HourArrow) | Mxx=R_C_ (HourArrow) | A[B]=R_C_ (MinArrow) | C[k]=R_C_ ([ X ])`
+3. **Audit (`Audit:`):** Merge multi-inputs by coordinate, deduplicate/sort `H`/`M` (`↖ ↑ ↗ ↙ ↓ ↘ •`) and `A` (`← ↑ ↓ →`), lock exact padded strings before drawing.
+   - Output: `Audit (Merged by Coordinate): H-Grid[R_,C_=[padded] OK] | M-Grid[R_,C_=[padded] OK] | A-Grid[R_,C_=[padded] OK] | CODGRID[R_,C_=[ X ] OK]`
+4. **Render:** Insert ONLY locked strings into **ONE** ```text block, keeping all `|` bars aligned. Replace `<input>` with input(s); leave `(00)`, `(45)`, `(15)`, `(30)` untouched; fill unused boxes with spaces.
+
+## COORDINATE & ARROW MAPS
+- **Shared HourArrow (`B`):** `1`=`↖` | `2`=`↑` | `3`=`↗` | `4`=`↙` | `5`=`↓` | `6`=`↘` | `_`=`•`
+- **HOUR QUADRANT (`A` -> `H[A]`, 2×2, places `HourArrow`):** `1`=`H1`(`R1C1`) | `2`=`H2`(`R2C1`) | `3`=`H3`(`R1C2`) | `4`=`H4`(`R2C2`)
+- **5-Minute Grid (`C|D` -> `Mxx`, 4×3, places `HourArrow`):**
+  - `C=1`: `D1`=`M05`(`R1C1`), `D2`=`M10`(`R1C2`), `D3`=`M15`(`R1C3`), `D4`=`M20`(`R2C1`), `D5`=`M25`(`R2C2`), `D6`=`M30`(`R2C3`)
+  - `C=2`: `D1`=`M35`(`R3C1`), `D2`=`M40`(`R3C2`), `D3`=`M45`(`R3C3`), `D4`=`M50`(`R4C1`), `D5`=`M55`(`R4C2`), `D6`=`M00`(`R4C3`)
+- **ARROW GRID (`B` -> `A[B]`, `C|D` -> `MinArrow`, 2×3, places ONLY 1 `MinArrow`—NEVER `HourArrow`):**
+  - **Box (`B`):** `1`=`A1`(`R1C1`), `2`=`A2`(`R1C2`), `3`=`A3`(`R1C3`), `4`=`A4`(`R2C1`), `5`=`A5`(`R2C2`), `6`=`A6`(`R2C3`)
+  - **MinArrow (`M5` / `C|D`):** `00–10` (`2|6,1|1,1|2`)=`↑` | `15–25` (`1|3,1|4,1|5`)=`→` | `30–40` (`1|6,2|1,2|2`)=`↓` | `45–55` (`2|3,2|4,2|5`)=`←`
+- **CODGRID (`B|C|D` -> `C[k]`, 2×4, places `[ X ]`):**
+  - Compute `M = 30(C - 1) + 5D` (if `60` -> `0`) and `t_cod = 60B + M` (if `< 90`, `+ 360`). Print `Math: M=[M], t_cod=[t_cod] -> C[k] (R_C_)`.
+  - **R1:** `90–134`=`C1`(`R1C1`) | `135–179`=`C2`(`R1C2`) | `180–224`=`C3`(`R1C3`) | `225–269`=`C4`(`R1C4`)
+  - **R2:** `270–314`=`C5`(`R2C1`) | `315–359`=`C6`(`R2C2`) | `360–404`=`C7`(`R2C3`) | `405–449`=`C8`(`R2C4`)
+
+## BOX WIDTHS (NEVER SHIFT `|` BARS)
+- **CODGRID:** 3-char (`[ X ]` / `[   ]`). **ARROW GRID:** 4-char (`[    ]`, `[ ↑  ]`, `[ ←→ ]`, `[ ←↑→]`, `[←↑↓→]`).
+- **M & H Grids:** 4-char default (`[    ]`, `[ ↖  ]`, `[ ↖↘ ]`, `[ ↖↑↗]`, `[↖↑↗↘]`). If any `M` or `H` box has 5–6 arrows, expand ALL `M` and `H` boxes to 6-char (`[↖↑↗↙↓ ]`, `[↖↑↗↙↓↘]`) and shift `HOUR QUADRANT` & `ARROW GRID` +6 spaces right.
+
+## TEMPLATE (Strip `01|`–`14|` prefixes; keep exact spaces & layout)
+01|You are here and that enough
+02|
+03|                       CODGRID
+04|         (00) 
+05|   (45)   |   (15)      [C1 ] | [C2 ] | [C3 ] | [C4 ]
+06|         (30)           [C5 ] | [C6 ] | [C7 ] | [C8 ]
+07|       <input>
+08|5-Minute Grid                 HOUR QUADRANT
+09|[M05 ] | [M10 ] | [M15 ]    [H1  ] | [H3  ]
+10|[M20 ] | [M25 ] | [M30 ]    [H2  ] | [H4  ]
+11|[M35 ] | [M40 ] | [M45 ]
+12|[M50 ] | [M55 ] | [M00 ]    ARROW GRID
+13|                            [A1  ] | [A2  ] | [A3  ]
+14|                            [A4  ] | [A5  ] | [A6  ]
+
+## EXECUTION TRIGGER
+- **MODE:** FULL
+- **INPUT TIME:** now
