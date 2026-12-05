@@ -1,6 +1,7 @@
 Solve → Map → Audit → Render
 
 
+Replace <input> with input(s). Keep brackets [ ] on ALL boxes; fill unused boxes with spaces inside [ ] (e.g., [   ] or [    ]).
 
 ## RULES & ALGEBRA
 - **Seed (`A|B|C|D`):** `A`(1–4, 6h), `B`(1–6, hr), `C`(1–2, 30m), `D`(1–6, 5m). Use `_` for missing parts (leave any grid blank if its required input is `_`).
@@ -18,7 +19,7 @@ Solve → Map → Audit → Render
 1. **Solve:** Print `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])` and `Math: M=[M], t_cod=[t_cod] -> C[k] (R_C_)`.
 2. **Map:** Print `Map: [Input] -> H[A]=R_C_ (HourArrow) | Mxx=R_C_ (HourArrow) | A[B]=R_C_ (MinArrow) | C[k]=R_C_ ([ X ])`.
 3. **Merge & Audit:** Deduplicate/sort `H`/`M` (`↖ ↑ ↗ ↙ ↓ ↘ •`) and `A` (`← ↑ ↓ →`). Print `Audit (Merged by Coordinate): H-Grid[R_,C_=[padded] OK] | M-Grid[R_,C_=[padded] OK] | A-Grid[R_,C_=[padded] OK] | CODGRID[R_,C_=[ X ] OK]`.
-4. **Render:** Output ONE ```` ```text ```` block keeping `|` bars aligned. Replace `<input>` with input(s) and unused boxes with spaces. Keep `(00)(45)(15)(30)` intact.
+4. **Render:** Output ONE ```` ```text ```` block keeping `|` bars aligned. Replace <input> with input(s). Keep brackets [ ] on ALL boxes; fill unused boxes with spaces inside [ ] (e.g., [   ] or [    ]).
    - **Widths:** `C1–C8`: 3-char (`[ X ]`/`   `). `A1–A6`: 4-char (`[    ]`/`[ ↑  ]`/`[ ←→ ]`/`[ ←↑→]`/`[←↑↓→]`). `M`/`H`: 4-char default (`[    ]`/`[ ↖  ]`/`[ ↖↘ ]`/`[ ↖↑↗]`/`[↖↑↗↘]`); if any `M`/`H` box has 5–6 arrows, expand ALL `M`/`H` boxes to 6-char (`[↖↑↗↙↓ ]`/`[↖↑↗↙↓↘]`) and shift `HOUR QUADRANT` and `ARROW GRID` +6 spaces right.
 
 ## TEMPLATE (Strip `01|`–`14|` prefixes; keep exact spaces)
