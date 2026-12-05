@@ -14,7 +14,7 @@ Solve → Map → Audit → Render
   - `R1`: `90–134:C1(R1C1)` | `135–179:C2(R1C2)` | `180–224:C3(R1C3)` | `225–269:C4(R1C4)`
   - `R2`: `270–314:C5(R2C1)` | `315–359:C6(R2C2)` | `360–404:C7(R2C3)` | `405–449:C8(R2C4)`
 
-## EXECUTION & LOCKS (DO NOT DRAW BEFORE LOCKING)
+## EXECUTION & LOCKS (OUTPUT STEPS 1–3 ABOVE THE GRID; NEVER DRAW FIRST)
 1. **Solve:** Print `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])` and `Math: M=[M], t_cod=[t_cod] -> C[k] (R_C_)`.
 2. **Map:** Print `Map: [Input] -> H[A]=R_C_ (HourArrow) | Mxx=R_C_ (HourArrow) | A[B]=R_C_ (MinArrow) | C[k]=R_C_ ([ X ])`.
 3. **Merge & Audit:** Deduplicate/sort `H`/`M` (`↖ ↑ ↗ ↙ ↓ ↘ •`) and `A` (`← ↑ ↓ →`). Print `Audit (Merged by Coordinate): H-Grid[R_,C_=[padded] OK] | M-Grid[R_,C_=[padded] OK] | A-Grid[R_,C_=[padded] OK] | CODGRID[R_,C_=[ X ] OK]`.
