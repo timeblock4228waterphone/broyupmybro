@@ -1,6 +1,48 @@
 Solve → Map → Audit → Render
 
 
+
+## RULES & ALGEBRA
+- **Seed (`A|B|C|D`):** `A`(1–4, 6h), `B`(1–6, hr), `C`(1–2, 30m), `D`(1–6, 5m). Use `_` for missing parts (leave any grid blank if its required input is `_`).
+- **Clock -> Seed:** 24h `H` (`00`->`24`): `H = 6(A-1)+B`. `M5 = M-(M mod 5)` (`00`->`60`): `M5 = 30(C-1)+5D`.
+- **Seed -> `t`:** `H = 6(A-1)+B` (`24`->`00`), `M5 = 30(C-1)+5D` (`60`->`00`), `t = 60H+M5`.
+- **HourArrow (`B`):** `1:↖ 2:↑ 3:↗ 4:↙ 5:↓ 6:↘ _:•`
+- **H-Grid (`A` -> `HourArrow`):** `H1(R1C1) H2(R2C1) H3(R1C2) H4(R2C2)`
+- **M-Grid (`C|D` -> `HourArrow`):** `C1`: `D1:M05(R1C1) D2:M10(R1C2) D3:M15(R1C3) D4:M20(R2C1) D5:M25(R2C2) D6:M30(R2C3)` | `C2`: `D1:M35(R3C1) D2:M40(R3C2) D3:M45(R3C3) D4:M50(R4C1) D5:M55(R4C2) D6:M00(R4C3)`
+- **A-Grid (`B` -> `MinArrow` ONLY; 1 arrow/input):** `A1(R1C1) A2(R1C2) A3(R1C3) A4(R2C1) A5(R2C2) A6(R2C3)`. `MinArrow`: `00–10(2|6,1|1,1|2):↑` | `15–25(1|3..1|5):→` | `30–40(1|6,2|1,2|2):↓` | `45–55(2|3..2|5):←`.
+- **CODGRID (`B|C|D` -> `[ X ]`):** `M = 30(C-1)+5D` (`60`->`0`); `t_cod = 60B+M` (if `<90`, `+360`).
+  - `R1`: `90–134:C1(R1C1)` | `135–179:C2(R1C2)` | `180–224:C3(R1C3)` | `225–269:C4(R1C4)`
+  - `R2`: `270–314:C5(R2C1)` | `315–359:C6(R2C2)` | `360–404:C7(R2C3)` | `405–449:C8(R2C4)`
+
+## EXECUTION & LOCKS (DO NOT DRAW BEFORE LOCKING)
+1. **Solve:** Print `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])` and `Math: M=[M], t_cod=[t_cod] -> C[k] (R_C_)`.
+2. **Map:** Print `Map: [Input] -> H[A]=R_C_ (HourArrow) | Mxx=R_C_ (HourArrow) | A[B]=R_C_ (MinArrow) | C[k]=R_C_ ([ X ])`.
+3. **Merge & Audit:** Deduplicate/sort `H`/`M` (`↖ ↑ ↗ ↙ ↓ ↘ •`) and `A` (`← ↑ ↓ →`). Print `Audit (Merged by Coordinate): H-Grid[R_,C_=[padded] OK] | M-Grid[R_,C_=[padded] OK] | A-Grid[R_,C_=[padded] OK] | CODGRID[R_,C_=[ X ] OK]`.
+4. **Render:** Output ONE ```` ```text ```` block keeping `|` bars aligned. Replace `<input>` with input(s) and unused boxes with spaces. Keep `(00)(45)(15)(30)` intact.
+   - **Widths:** `C1–C8`: 3-char (`[ X ]`/`   `). `A1–A6`: 4-char (`[    ]`/`[ ↑  ]`/`[ ←→ ]`/`[ ←↑→]`/`[←↑↓→]`). `M`/`H`: 4-char default (`[    ]`/`[ ↖  ]`/`[ ↖↘ ]`/`[ ↖↑↗]`/`[↖↑↗↘]`); if any `M`/`H` box has 5–6 arrows, expand ALL `M`/`H` boxes to 6-char (`[↖↑↗↙↓ ]`/`[↖↑↗↙↓↘]`) and shift `HOUR QUADRANT` and `ARROW GRID` +6 spaces right.
+
+## TEMPLATE (Strip `01|`–`14|` prefixes; keep exact spaces)
+01|You are here and that enough
+02|
+03|                       CODGRID
+04|         (00) 
+05|   (45)   |   (15)      [C1 ] | [C2 ] | [C3 ] | [C4 ]
+06|         (30)           [C5 ] | [C6 ] | [C7 ] | [C8 ]
+07|       <input>
+08|5-Minute Grid                 HOUR QUADRANT
+09|[M05 ] | [M10 ] | [M15 ]    [H1  ] | [H3  ]
+10|[M20 ] | [M25 ] | [M30 ]    [H2  ] | [H4  ]
+11|[M35 ] | [M40 ] | [M45 ]
+12|[M50 ] | [M55 ] | [M00 ]    ARROW GRID
+13|                            [A1  ] | [A2  ] | [A3  ]
+14|                            [A4  ] | [A5  ] | [A6  ]
+
+## TRIGGER
+- **MODE:** FULL
+- **INPUT TIME:** now (use user's current 24h `HH:MM`, or ask if unavailable)
+
+
+
 ## SYSTEM OVERVIEW
 - **Seed (`A|B|C|D`):** `A` (1–4, 6-hr quadrant), `B` (1–6, hour slot), `C` (1–2, half-hour), `D` (1–6, 5-min step). Use `_` for intentionally missing parts (leave any grid blank if its required input is `_`).
 
