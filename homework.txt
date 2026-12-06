@@ -1,5 +1,68 @@
 Solve → Map → Audit → Render
 
+3. **Merge & Audit (Keep ALL tags from EVERY input—never drop one):**
+   - List every non-empty tag across all inputs, combine arrows if two inputs hit the same tag, and sort (`↖ ↑ ↗ ↙ ↓ ↘` for `H`/`M`; `← ↑ ↓ →` for `A`).
+   - Print: `Audit: H:[all active H tags] | M:[all active M tags] | A:[all active A tags] | C:[all active C tags]`
+
+
+## RULES & LOOKUP TABLES (DO NOT GUESS—MATCH EXACTLY)
+- **Seed (`A|B|C|D`):** `A`(1–4, 6h), `B`(1–6, hr), `C`(1–2, 30m), `D`(1–6, 5m). Use `_` for missing parts (leave grid blank if its required input is `_`).
+- **Hour Lookup (`H` -> `A|B` & `HourArrow`):**
+  - **Group (`A` -> `[H_  ]`):** `01–06` -> `A=1` (`[H1  ]`) | `07–12` -> `A=2` (`[H2  ]`) | `13–18` -> `A=3` (`[H3  ]`) | `19–00` -> `A=4` (`[H4  ]`)
+  - **Step (`B` -> `HourArrow`, `+6h` per group):**
+    - `01, 07, 13, 19` -> `B=1` (`↖`)
+    - `02, 08, 14, 20` -> `B=2` (`↑`)
+    - `03, 09, 15, 21` -> `B=3` (`↗`)
+    - `04, 10, 16, 22` -> `B=4` (`↙`)
+    - `05, 11, 17, 23` -> `B=5` (`↓`)
+    - `06, 12, 18, 00` -> `B=6` (`↘`)
+  - *(If `B=_`, `HourArrow = •`.)*
+- **Minute Lookup (round `M` down to nearest 5 `M5` -> `C|D`, `[M__ ]`, `MinArrow`):**
+  - `05`: `1|1` -> `[M05 ]` (`↑`) | `10`: `1|2` -> `[M10 ]` (`↑`) | `15`: `1|3` -> `[M15 ]` (`→`)
+  - `20`: `1|4` -> `[M20 ]` (`→`) | `25`: `1|5` -> `[M25 ]` (`→`) | `30`: `1|6` -> `[M30 ]` (`↓`)
+  - `35`: `2|1` -> `[M35 ]` (`↓`) | `40`: `2|2` -> `[M40 ]` (`↓`) | `45`: `2|3` -> `[M45 ]` (`←`)
+  - `50`: `2|4` -> `[M50 ]` (`←`) | `55`: `2|5` -> `[M55 ]` (`←`) | `00`: `2|6` -> `[M00 ]` (`↑`)
+- **Grid Rules:**
+  - **H-Grid (`[H<A>  ]`):** Plots `HourArrow`.
+  - **M-Grid (`[M<M5> ]`):** Plots `HourArrow`.
+  - **A-Grid (`[A<B>  ]`):** Plots `MinArrow` ONLY (1 arrow per input).
+  - **CODGRID (`[C<k> ]` -> `[ X ]`):** Compute `t_cod = 60*B + M5` (use `0` when `M5 = 00`; if `t_cod < 90`, add `360`). Match `t_cod`:
+    - `90–134` -> `[C1 ]` | `135–179` -> `[C2 ]` | `180–224` -> `[C3 ]` | `225–269` -> `[C4 ]`
+    - `270–314` -> `[C5 ]` | `315–359` -> `[C6 ]` | `360–404` -> `[C7 ]` | `405–449` -> `[C8 ]`
+
+## EXECUTION & LOCKS (OUTPUT STEPS 1–3 ABOVE THE GRID; NEVER DRAW FIRST)
+1. **Solve (for each input):** Print `Seed: A|B|C|D | t=[60H+M5] (H=[H], M5=[M5])` and `Math: t_cod=[t_cod] -> [C_ ]`.
+2. **Map (for each input):** Print `Map: [Input] -> [H_  ]=(HourArrow) | [M__ ]=(HourArrow) | [A_  ]=(MinArrow) | [C_ ]=([ X ])`.
+3. **Merge & Audit (Keep ALL tags from EVERY input—never drop one):**
+   - List every non-empty tag across all inputs, combine arrows if two inputs hit the same tag, and sort (`↖ ↑ ↗ ↙ ↓ ↘` for `H`/`M`; `← ↑ ↓ →` for `A`).
+   - Print: `Audit: H:[all active H tags] | M:[all active M tags] | A:[all active A tags] | C:[all active C tags]`
+4. **Placeholder Wipe & Render:**
+   - Replace `[INPUT]` with the input time(s).
+   - Swap ONLY the audited target tags with their padded arrow/X boxes.
+   - **MANDATORY WIPE:** Before outputting, convert **every** unreplaced `[C_ ]`, `[H_  ]`, `[M__ ]`, and `[A_  ]` placeholder tag into `[   ]` (for `C`) or `[    ]` (for `H`, `M`, `A`). Zero raw labels (`M05`, `H1`, `A1`, `C1`, etc.) may remain.
+   - **Widths:** `C1–C8`: 3-char (`[ X ]`/`[   ]`). `A1–A6`: 4-char (`[    ]`/`[ ↑  ]`/`[ ←→ ]`/`[ ←↑→]`/`[←↑↓→]`). `M`/`H`: 4-char default (`[    ]`/`[ ↖  ]`/`[ ↖↘ ]`/`[ ↖↑↗]`/`[↖↑↗↘]`); if any `M`/`H` box has 5–6 arrows, expand ALL `M`/`H` boxes to 6-char (`[↖↑↗↙↓ ]`/`[↖↑↗↙↓↘]`) and shift `HOUR QUADRANT` and `ARROW GRID` +6 spaces right.
+   - Output ONE ```` ```text ```` block (strip `01|`–`14|` prefixes; keep exact spaces and `|` alignment).
+
+## TEMPLATE (Strip `01|`–`14|` prefixes; keep exact spaces)
+01|You are here and that enough
+02|
+03|                       CODGRID
+04|         (00) 
+05|   (45)   |   (15)      [C1 ] | [C2 ] | [C3 ] | [C4 ]
+06|         (30)           [C5 ] | [C6 ] | [C7 ] | [C8 ]
+07|       [INPUT]
+08|5-Minute Grid                 HOUR QUADRANT
+09|[M05 ] | [M10 ] | [M15 ]    [H1  ] | [H3  ]
+10|[M20 ] | [M25 ] | [M30 ]    [H2  ] | [H4  ]
+11|[M35 ] | [M40 ] | [M45 ]
+12|[M50 ] | [M55 ] | [M00 ]    ARROW GRID
+13|                            [A1  ] | [A2  ] | [A3  ]
+14|                            [A4  ] | [A5  ] | [A6  ]
+
+## TRIGGER
+- **MODE:** FULL
+- **INPUT TIME:** now (use user's current 24h `HH:MM`, or ask if unavailable)
+
 
 ## RULES & ALGEBRA
 - **Seed (`A|B|C|D`):** `A`(1–4, 6h), `B`(1–6, hr), `C`(1–2, 30m), `D`(1–6, 5m). Use `_` for missing parts (leave any grid blank if its required input is `_`).
