@@ -60,7 +60,7 @@ Solve → Map → Audit → Render
 ## TRIGGER
 - **MODE:** FULL
 - **INPUT TIME:** now (use user's current 24h `HH:MM`, or ask if unavailable)
-)
+
 
 
 
