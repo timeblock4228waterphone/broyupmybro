@@ -1,6 +1,20 @@
 Solve → Map → Audit → Render
 
 
+                       CODGRID
+         (00)
+   (45)   |   (15)      [   ] | [   ] | [   ] | [ X ]
+         (30)           [   ] | [   ] | [   ] | [   ]
+       21:58
+5-Minute Grid                 HOUR QUADRANT
+[M05 ] | [M10 ] | [M15 ]    [    ] | [    ]
+[M20 ] | [M25 ] | [M30 ]    [    ] | [ ↗  ]
+[M35 ] | [M40 ] | [M45 ]
+[M50 ] | [M55 ] | [M00 ]    ARROW GRID
+                            [    ] | [    ] | [ ←  ]
+                            [    ] | [    ] | [    ]
+
+
 Replace <input> with input(s). Keep brackets [ ] on ALL boxes; fill unused boxes with spaces inside [ ] (e.g., [   ] or [    ]).
 
 ## RULES & ALGEBRA
