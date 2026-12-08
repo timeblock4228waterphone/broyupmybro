@@ -3,6 +3,17 @@ time a2
 
 b2
 
+HOW TO CALCULATE YOUR SPOT (Always round down / drop remainders)
+• 12-Hour Time:   If Hour > 12, do (Hour − 12).   If Hour = 0, use 12.
+• 5-Min Block:    (Minutes ÷ 5) × 5   [drop remainder, ex: 47÷5 = 9 → 9×5 = 45]
+• 45-Min Box:     Total Mins = (Hour × 60) + Minutes.  (If < 90, add 1440).
+                  Box # (1–8) = ((Total Mins − 90) ÷ 45) + 1   [if > 8, subtract 8]
+• Hour Arrow:     Spot # = Hour − 6  (keep subtracting 6 until 1–6; 0 = 6)
+                  1:↖   2:↑   3:↗   4:↙   5:↓   6:↘
+• Minute Arrow:   ↑ = 00–14   |   → = 15–29   |   ↓ = 30–44   |   ← = 45–59
+
+
+
 =(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1)&"|"&(MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1)&"|"&(INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-1)/30)+1)&"|"&(INT(MOD(IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-1,30)/5)+1)
 
 
