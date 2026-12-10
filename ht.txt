@@ -2,6 +2,11 @@
 
 
 
+=IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,3,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,3,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,3,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,3,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+
+
 
 
 ## SYSTEM OVERVIEW
