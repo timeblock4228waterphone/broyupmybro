@@ -1,4 +1,20 @@
-## SYSTEM OVERVIEW
+#
+
+
+how the output looks like
+(a)(b) and then( arrow)
+
+a is the 1-4 , b is 1-6) and arrow is one quater of it.
+
+
+The day is split into 4 quarters (1–4), and each quarter counts from 1 to 6 hours (1–6)."
+
+A (1–4) = which 6-hour chapter of the day. B (1–6) = which hour inside that chapter."
+
+a = Which 6-hour quarter of the day you're in
+
+a =hours 1-6 hours and 
+# SYSTEM OVERVIEW
 Convert a 24-hour timestamp (`HH:MM` or `now`) into a compact time code: **`[AB] [Arrow]`**.
 
 ## STEP 1: HOUR CODE (`AB`)
