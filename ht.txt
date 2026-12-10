@@ -1,3 +1,31 @@
+## SYSTEM OVERVIEW
+Convert a 24-hour timestamp (`HH:MM` or `now`) into a compact time code: **`[AB] [Arrow]`**.
+
+## STEP 1: HOUR CODE (`AB`)
+- Use 24-hour `H` (`00–23`, treat `00` as `24`).
+- Solve `H = 6(A - 1) + B` where **`A` = 1–4** (6-hour block) and **`B` = 1–6** (hour slot).
+- Combine `A` and `B` into a 2-digit code (`AB`).
+
+## STEP 2: MINUTE ARROW (`M`)
+- Match the minutes `M` (`00–59`) to one of the 4 arrows:
+  - `00–14` = `↑`
+  - `15–29` = `→`
+  - `30–44` = `↓`
+  - `45–59` = `←`
+
+## OUTPUT FORMAT
+Print only:
+`[AB] [Arrow]`
+
+## TRIGGER
+- **INPUT TIME:** now
+
+
+
+
+
+
+
 =IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,2,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,2,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,2,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$D$6:$D$11,2,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
 
 
