@@ -1,6 +1,31 @@
 time a2
 
 
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,1,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,1,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,1,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,1,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+
+
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,2,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,2,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,2,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,2,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+
+
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,3,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,3,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,3,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,3,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,4,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,4,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,4,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,4,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,5,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,5,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,5,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,5,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+=IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,6,Engine_Calculations!$K$6:$K$11,"↖")>0,"↖","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,6,Engine_Calculations!$K$6:$K$11,"↗")>0,"↗","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,6,Engine_Calculations!$K$6:$K$11,"↙")>0,"↙","")&IF(COUNTIFS(Engine_Calculations!$E$6:$E$11,6,Engine_Calculations!$K$6:$K$11,"↘")>0,"↘","")
+
+
+
+
+
 ## STEP 1: ALGEBRA & KEYPAD (`CLOCK <-> A|B|C|D -> t`)
 - **Clock -> Seed:** Use 24-hour `H` (`00–23`, treat `00` as `24`): `H = 6(A - 1) + B` (`A = 1–4`, `B = 1–6`). Compute `M5 = M - (M mod 5)` (`00`->`60`): `M5 = 30(C - 1) + 5D` (`C = 1–2`, `D = 1–6`).
 - **Seed -> `t`:** `H = 6(A - 1) + B` (`24`->`00`), `M5 = 30(C - 1) + 5D` (`60`->`00`), `t = 60(H) + M5` (leave `t` blank if any digit is `_`).
