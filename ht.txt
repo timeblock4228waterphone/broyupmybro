@@ -46,6 +46,8 @@ Step 2: Match the minutes to 4 directions:
 ⬇️ 30-44 mins
 ⬅️ 45-59 mins
 
+output (A,B) and arrow 
+
 
 
 
