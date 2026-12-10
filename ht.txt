@@ -3,6 +3,8 @@
 I have time blindness, so I turned the 24-hour clock into a 3-symbol 'time barcode' 100% free for anyone to copy, paste, and steal
 
 
+explain the math of it
+
 logic
 
 emtion
@@ -36,7 +38,7 @@ a =hours 1-6 hours and
 
 
 Turn any 24hr time into a 3-part code: AB + Emoji
-Step 1: Split the 24hr day into 4 blocks (A = 1-4) with 6 hours each (B = 1-6). Midnight = 46.
+Step 1: Split the 24hr day into (H = 6(A - 1) + B)
 Step 2: Match the minutes to 4 directions:
 ⬆️ 00-14 mins
 ➡️ 15-29 mins
