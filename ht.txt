@@ -13,7 +13,22 @@ A (1–4) = which 6-hour chapter of the day. B (1–6) = which hour inside that 
 
 a = Which 6-hour quarter of the day you're in
 
-a =hours 1-6 hours and 
+a =hours 1-6 hours and
+
+
+Turn any 24hr time into a 3-part code: AB + Emoji
+Step 1: Split the 24hr day into 4 blocks (A = 1-4) with 6 hours each (B = 1-6). Midnight = 46.
+Step 2: Match the minutes to 4 directions:
+⬆️ 00-14 mins
+➡️ 15-29 mins
+⬇️ 30-44 mins
+⬅️ 45-59 mins
+
+
+
+
+
+
 # SYSTEM OVERVIEW
 Convert a 24-hour timestamp (`HH:MM` or `now`) into a compact time code: **`[AB] [Arrow]`**.
 
