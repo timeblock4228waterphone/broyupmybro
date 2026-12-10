@@ -1,6 +1,28 @@
 time a2
 
 
+## STEP 1: ALGEBRA & KEYPAD (`CLOCK <-> A|B|C|D -> t`)
+- **Clock -> Seed:** Use 24-hour `H` (`00–23`, treat `00` as `24`): `H = 6(A - 1) + B` (`A = 1–4`, `B = 1–6`). Compute `M5 = M - (M mod 5)` (`00`->`60`): `M5 = 30(C - 1) + 5D` (`C = 1–2`, `D = 1–6`).
+- **Seed -> `t`:** `H = 6(A - 1) + B` (`24`->`00`), `M5 = 30(C - 1) + 5D` (`60`->`00`), `t = 60(H) + M5` (leave `t` blank if any digit is `_`).
+- **Target Token:** Match `B` (`1–6`) to `[H<B>  ]`. Replace it with the 4-char padded arrow (`↖=1`, `↙=2`, `↗=3`, `↘=4`) -> `[ <Arrow>  ]`.
+
+## EXECUTION & LOCKS
+1. **Solve:** Print `Seed: A|B|C|D | t=[t] (H=[H], M5=[M5])`.
+2. **Placeholder Wipe & Render:**
+   - Swap ONLY the target `[H<B>  ]` token with `[ <Arrow>  ]` (4 chars inside brackets).
+   - **MANDATORY WIPE:** Convert every unreplaced `[H_  ]` token into `[    ]` (4 spaces). Zero raw `H1`–`H6` labels may remain.
+   - Strip `01|`–`02|` prefixes and output ONE ```` ```text ```` block.
+
+## TEMPLATE
+01|[H1  ] | [H2  ] | [H3  ]
+02|[H4  ] | [H5  ] | [H6  ]
+
+## TRIGGER
+- **MODE:** FULL
+- **INPUT TIME:** time now
+
+
+
 ## STEP 1: ALGEBRA (CLOCK <-> A|B|C|D -> t)
 - **From Clock (`HH:MM`):**
   - Use 24-hour `H` (`00–23`). If `H = 00`, treat as `24`. Solve `H = 6(A - 1) + B` (`A = 1–4`, `B = 1–6`).
