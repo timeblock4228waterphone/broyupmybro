@@ -40,6 +40,7 @@ a =hours 1-6 hours and
 
 Turn any 24hr time into a 3-part code: AB + Emoji
 Step 1: Split the 24hr day into (H = 6(A - 1) + B)
+a = 1–4, b = 1–6
 Step 2: Match the minutes to 4 directions:
 ⬆️ 00-14 mins
 ➡️ 15-29 mins
