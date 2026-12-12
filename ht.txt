@@ -1,7 +1,14 @@
 #
 
 
-E7 & " " & E8 & " " & E9
+a2 =time now
+
+
+b2
+=IF(ISBLANK(A2), "", "(" & (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & ", " & (IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6))) & ") " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
+
+c2
+=IF(ISBLANK(A2), "", CHOOSE(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1,"↖","↙","↗","↘") & " " & CHOOSE(IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)),"↖","↑","↗","↙","↓","↘") & " " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
 
 
 
