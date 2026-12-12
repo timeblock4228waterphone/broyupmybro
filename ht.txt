@@ -25,6 +25,7 @@ H = exact current hour. Do NOT add 1, subtract 1, or offset H in any way
 Turn any 24hr time into a 3-part code: AB + arrow
 Step 1: Split the 24hr day into (H = 6(A - 1) + B)
 a = 1–4, b = 1–6
+H = 24 → (4, 6).
 Step 2: Match the minutes to 4 directions:
 * 
 * ↑ 00–14 mins
@@ -33,22 +34,12 @@ Step 2: Match the minutes to 4 directions:
 * ← 45–59 mins
 
 
-* A1 = ↖
-* A2 = ↙
-* A3 = ↗
-* A4 = ↘
+ Reference arrows for A and B:
+   - A1 = ↖ | A2 = ↙ | A3 = ↗ | A4 = ↘
+   - B1 = ↖ | B2 = ↑ | B3 = ↗ | B4 = ↙ | B5 = ↓ | B6 = ↘
 
-    B1 = ↖
-* B2 = ↑
-* B3 = ↗
-* B4 = ↙
-* B5 = ↓
-* B6 = ↘
-
-Output: (A, B) + minute arrow
-
-output (A,B) and arrow
-
+Output format:
+**(A, B) [Minute Arrow]** (Full arrows: [A Arrow] [B Arrow] [Minute Arrow])
 
 
 
