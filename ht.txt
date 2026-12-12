@@ -35,8 +35,8 @@ Step 2: Match the minutes to 4 directions:
 
 
  Reference arrows for A and B:
-   - A1 = ↖ | A2 = ↙ | A3 = ↗ | A4 = ↘
-   - B1 = ↖ | B2 = ↑ | B3 = ↗ | B4 = ↙ | B5 = ↓ | B6 = ↘
+  Minutes: ↑ (00–14), → (15–29), ↓ (30–44), ← (45–59).
+4. Arrows: A(1↖ 2↙ 3↗ 4↘) | B(1↖ 2↑ 3↗ 4↙ 5↓ 6↘).
 
 Output format:
 **(A, B) [Minute Arrow]** (Full arrows: [A Arrow] [B Arrow] [Minute Arrow])
