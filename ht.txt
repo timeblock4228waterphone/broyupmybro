@@ -26,7 +26,7 @@ Turn any 24hr time into a 3-part code: AB + arrow
 Step 1: Split the 24hr day into (H = 6(A - 1) + B)
 a = 1–4, b = 1–6
 H = 24 → (4, 6).
-
+A1 = H 1–6 (B = H) | A2 = H 7–12 (B = H-6) | A3 = H 13–18 (B = H-12) | A4 = H 19–24 (B = H-18)
  Reference arrows for A and B:
 4. Arrows: A(1↖ 2↙ 3↗ 4↘) | B(1↖ 2↑ 3↗ 4↙ 5↓ 6↘).
 Step 2: Match the minutes to 4 directions:
