@@ -1,5 +1,8 @@
 what was the timeblindness timelin
 
+
+=IF(OR(A2="",B2=""), "", (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & (MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/5,6)+1) & "-" & (INT((IF(HOUR(B2)=0,24,HOUR(B2))-1)/6)+1) & (MOD(IF(HOUR(B2)=0,24,HOUR(B2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(B2),5)=0,60,FLOOR(MINUTE(B2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(B2),5)=0,60,FLOOR(MINUTE(B2),5))-5)/5,6)+1))
+
 clocks
 
 kitchen timer
