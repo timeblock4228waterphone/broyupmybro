@@ -2,6 +2,11 @@ time a2
 
 =IF(ISBLANK(A2), "", INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1)
 
+=IF(ISBLANK(A2), "", "(" & (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & ", " & (IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6))) & ") " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
+
+b2=IF(ISBLANK(A2), "", "(" & (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & ", " & (IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6))) & ") " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
+
+
 
 
 //
