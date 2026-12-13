@@ -27,7 +27,7 @@ a b arrow and c d
 
 a2=NOW()
 
-b2=IF(ISBLANK(A2), 
+b2==IF(ISBLANK(A2), "", INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1)
 
 c2=MOD(HOUR(A2)-1,6)+1)
 
