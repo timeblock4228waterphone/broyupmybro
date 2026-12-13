@@ -1,14 +1,21 @@
 time a2
 
+
+for work
+a2=time uou want
+b2 time you want
+
+c2 =IF(OR(A2="",B2=""), "", (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & (MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/5,6)+1) & "-" & (INT((IF(HOUR(B2)=0,24,HOUR(B2))-1)/6)+1) & (MOD(IF(HOUR(B2)=0,24,HOUR(B2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(B2),5)=0,60,FLOOR(MINUTE(B2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(B2),5)=0,60,FLOOR(MINUTE(B2),5))-5)/5,6)+1))
 fow work
-c2
-=IF(OR(A2="",P2=""), "", (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & (MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/5,6)+1) & "-" & (INT((IF(HOUR(P2)=0,24,HOUR(P2))-1)/6)+1) & (MOD(IF(HOUR(P2)=0,24,HOUR(P2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(P2),5)=0,60,FLOOR(MINUTE(P2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(P2),5)=0,60,FLOOR(MINUTE(P2),5))-5)/5,6)+1))
+d2
+=IF(OR(A2="",B2=""), 0, MOD(B2-A2, 1)*24)
 
 //
 
 time for abcd
+a2=time you want
 
-=IF(A2="", "", (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & (MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/5,6)+1))
+b2=IF(A2="", "", (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & (MOD(IF(HOUR(A2)=0,24,HOUR(A2))-1,6)+1) & (INT((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/30)+1) & (MOD((IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5)/5,6)+1))
 //
 
 a2= time you want or =NOW()
