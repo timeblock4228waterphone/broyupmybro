@@ -23,6 +23,14 @@ f2=IF(ISBLANK(A2), "", MOD(IF(FLOOR(MINUTE(A2),5)=0,60,FLOOR(MINUTE(A2),5))-5,30
 g2=IF(ISBLANK(A2), "", B2&"|"&C2&"|"&D2&"|"&E2&"|"&F2)
 
 
+///
+a2=NOW()
+
+b2=IF(ISBLANK(A2), "", "(" & (INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1) & ", " & (IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6))) & ") " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
+
+c2=IF(ISBLANK(A2), "", CHOOSE(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1,"↖","↙","↗","↘") & " " & CHOOSE(IF(HOUR(A2)=0,24,HOUR(A2))-6*(INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)),"↖","↑","↗","↙","↓","↘") & " " & IF(MINUTE(A2)<=14,"↑",IF(MINUTE(A2)<=29,"→",IF(MINUTE(A2)<=44,"↓","←"))))
+
+
 
 
 
