@@ -1,5 +1,6 @@
 time a2
 
+=IF(ISBLANK(A2), "", INT((IF(HOUR(A2)=0,24,HOUR(A2))-1)/6)+1)
 
 
 
