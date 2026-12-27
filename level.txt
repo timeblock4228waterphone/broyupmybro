@@ -1,0 +1,11 @@
+Convert current 24h time (HH:MM, treat 00 as H=24) into 3 Time Star levels with zero extra text:
+- Solve H = 6(A-1)+B (A: 1-4, B: 1-6): A: 1=↖ 2=↙ 3=↗ 4=↘ | B: 1=↖ 2=↑ 3=↗ 4=↙ 5=↓ 6=↘
+- M15: 00-14=↑ | 15-29=→ | 30-44=↓ | 45-59=←
+- Round M down to 5s (00->60) for M5. Solve M5 = 30(C-1)+5D (C: 1-2, D: 1-6): C: 1=↑ 2=↓ | D: 1=↖ 2=↑ 3=↗ 4=↙ 5=↓ 6=↘
+
+Output ONLY these 3 lines:
+Level 1: [A] [B]
+Level 2: [A] [B] [M15]
+Level 3: [A] [B] [C] [D]
+
+time now
