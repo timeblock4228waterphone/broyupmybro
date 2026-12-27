@@ -7,6 +7,9 @@ Turn current 24hr time into a 3-part Time Star (treat 00 and 24:00 as H = 24, do
 - A (6-hr block): 1 = H 1–6 (↖) | 2 = H 7–12 (↙) | 3 = H 13–18 (↗) | 4 = H 19–24 (↘)
 - B (Hour in block, H = 6(A-1) + B): 1 (↖) | 2 (↑) | 3 (↗) | 4 (↙) | 5 (↓) | 6 (↘)
 - Minutes: 00–14 (↑) | 15–29 (→) | 30–44 (↓) | 45–59 (←)
+
+
+
 //
 
 Convert current 24h time (HH:MM, treat 00 as H=24) into 4 arrows with zero extra text: Solve H = 6(A-1)+B (A: 1-4, B: 1-6) A: 1=↖ 2=↙ 3=↗ 4=↘ B: 1=↖ 2=↑ 3=↗ 4=↙ 5=↓ 6=↘
