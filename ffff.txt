@@ -19,3 +19,52 @@ this is to add hours
 (d2)
 
 =IF(OR(A2="",B2=""), 0, MOD(B2-A2, 1)*24)
+
+
+## ADHD Time-Token Generator
+
+### 1. Concept & Philosophy
+- This is a zero-friction, streak-free **token-collecting prosthetic** for task initiation.
+- Time is mapped spatially (like turning a salt packet steering wheel) rather than read as a countdown.
+- There are no streaks, penalties, or overdue logs—every token is simply a standalone kickoff receipt.
+
+### 2. Math & Arrow Rules
+- **Hours (`A` and `B`):** Use 24-hour `H` (`00–23`; treat `00` and `24:00` as `24`; do not add or subtract offsets). Solve `H = 6(A - 1) + B`.
+  - **A (6-hr block):** `1` = H 1–6 (`↖`) | `2` = H 7–12 (`↙`) | `3` = H 13–18 (`↗`) | `4` = H 19–24 (`↘`)
+  - **B (Hour in block):** `1` (`↖`) | `2` (`↑`) | `3` (`↗`) | `4` (`↙`) | `5` (`↓`) | `6` (`↘`)
+- **Minutes (`M15` Arrow):**
+  - `00–14` (`↑`) | `15–29` (`→`) | `30–44` (`↓`) | `45–59` (`←`)
+- **Minutes (`c` and `d`):**
+  - Round `M` down to the nearest 5 (`M5`: `00, 05, 10... 55`). If `M5 = 00`, treat `M5` as `60`.
+  - Solve `M5 = 30(c - 1) + 5d` where `c = 1–2` and `d = 1–6`:
+  - **c (Half-hour block):** `1` = M5 05–34 (`↑`) | `2` = M5 35–64 (`↓`)
+  - **d (5-min step):** `1` (`↖`) | `2` (`↑`) | `3` (`↗`) | `4` (`↙`) | `5` (`↓`) | `6` (`↘`)
+
+### 3. The 6 Token Formats (Date First on 1–5; Standalone Time Star on 6)
+Use the current local date (`YY-MM-DD`) and time (`HH:MM`), or any given date/time list:
+1. **2 Arrows:** `YY-MM-DD //[A_arrow][B_arrow]//`
+2. **3 Arrows:** `YY-MM-DD //[A_arrow][B_arrow][M15_arrow]//`
+3. **4 Arrows:** `YY-MM-DD //[A_arrow][B_arrow][c_arrow][d_arrow]//`
+4. **Numbers:** `YY-MM-DD A_num|B_num|c_num|d_num`
+5. **Hybrid (number then arrow):** `YY-MM-DD (A_num, B_num) [M15_arrow]`
+6. **Time Star:** `[A_arrow] [B_arrow] |c_num|d_num`
+
+### 4. Layout Rule: Strict Top/Bottom Segregation ("Sun & Ground")
+- Never pair a timestamp next to or directly above its matching task.
+- **Top Zone (The Sun — Tokens Only):** List all generated date/time tokens together at the very top of the log.
+- **Separator:** Leave 3 blank lines between the two zones.
+- **Bottom Zone (The Ground — Tasks Only):** List all tasks or actions together at the very bottom, with zero dates, times, or arrows mixed in.
+
+### 5. Modes & Strict Output
+- **Mode 1 — Check All 6:** Output **all 6 formats** for the given date/time, each on its own line with a blank line underneath.
+- **Mode 2 — Random Token (Default if no mode is specified):** Randomly select **1 of the 6 formats** per entry. Output **ONLY** the standalone token on its own line, followed by one **blank line** underneath.
+- **Mode 3 — Segregated Log:** When given multiple times and tasks, apply the **Top/Bottom Segregation ("Sun & Ground")** layout using random formats for each token.
+- **Zero words:** In all modes, never add commentary, labels, reflections, or extra sentences.
+
+### 6. Input
+Mode: [1 ]
+Time now 
+
+
+
+
