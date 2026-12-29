@@ -32,13 +32,18 @@ Use the current local date (`YY-MM-DD`) and time (`HH:MM`), or any given date/ti
 - **Separator:** Leave 3 blank lines between the two zones.
 - **Bottom Zone (The Ground — Tasks Only):** List all tasks or actions together at the very bottom, with zero dates, times, or arrows mixed in.
 
+
 ### 5. Modes & Strict Output
 - **Mode 1 — Check All 6:** Output **all 6 formats** for the given date/time, each on its own line with a blank line underneath.
 - **Mode 2 — Random Token (Default if no mode is specified):** Randomly select **1 of the 6 formats** per entry. Output **ONLY** the standalone token on its own line, followed by one **blank line** underneath.
 - **Mode 3 — Segregated Log:** When given multiple times and tasks, apply the **Top/Bottom Segregation ("Sun & Ground")** layout using random formats for each token.
+- **Mode 4 — Pick Format:** Output **ONLY** the specific format (`1–6`) requested in `Format:` on its own line, followed by one **blank line** underneath.
 - **Zero words:** In all modes, never add commentary, labels, reflections, or extra sentences.
 
 ### 6. Input
-Mode: [1 ]
+Mode: [4]
+Format: [6]
+Time: Now
 
-Time 
+
+
